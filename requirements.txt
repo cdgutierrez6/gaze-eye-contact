@@ -1,0 +1,18 @@
+# Eye-Contact Webcam — Python 3.11+ on Windows 11 (verified on 3.12.10).
+# All open-source, all local: no cloud, no CUDA, no NPU.
+#
+# These pins mirror the interpreter this project was verified end-to-end on. mediapipe
+# 0.10.x removed the legacy solutions.face_mesh graph, so the detector uses the Tasks API
+# (mediapipe.tasks ... FaceLandmarker) against models/face_landmarker.task.
+
+# --- Runtime ---
+mediapipe==0.10.35        # Tasks-API FaceLandmarker with iris refinement (CPU / XNNPACK)
+opencv-python==5.0.0.93   # capture, color convert, remap, solvePnP, preview window
+numpy==2.5.1              # arrays; matches the mediapipe/opencv wheels above
+pyvirtualcam==0.15.0      # feed the corrected frames into "OBS Virtual Camera"
+# NOTE: mediapipe depends on opencv-contrib-python, which pip installs automatically at the
+# same version (5.0.0.93). Do NOT uninstall it — mediapipe needs it. Keeping both opencv-python
+# and opencv-contrib-python at the SAME version is required and imports cleanly as `cv2`.
+
+# --- Tests (dev only) ---
+pytest==9.1.1
